@@ -1,0 +1,137 @@
+backend:
+  name: git-gateway
+  branch: main
+  commit_messages:
+    create: "CMS: Buat {{collection}} - {{slug}}"
+    update: "CMS: Update {{collection}} - {{slug}}"
+    delete: "CMS: Hapus {{collection}} - {{slug}}"
+    uploadMedia: "CMS: Upload {{path}}"
+    deleteMedia: "CMS: Hapus {{path}}"
+
+# Local development (uncomment for local testing)
+# local_backend: true
+
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  # ===== ARTIKEL =====
+  - name: "articles"
+    label: "Artikel"
+    label_singular: "Artikel"
+    folder: "content/articles"
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    preview_path: "/"
+    extension: md
+    format: frontmatter
+    summary: "{{title}} - {{category}} - {{date}}"
+    sortable_fields: ["date", "title"]
+    fields:
+      - { label: "Judul Artikel", name: "title", widget: "string", required: true }
+      - { label: "Tanggal Publikasi", name: "date", widget: "datetime", format: "DD MMMM YYYY", required: true }
+      - label: "Kategori"
+        name: "category"
+        widget: "select"
+        options: ["pertanahan", "kenotarisan", "perusahaan"]
+        required: true
+      - { label: "Ringkasan (excerpt)", name: "excerpt", widget: "text", required: true, hint: "Tampil di card artikel, maksimal 150 karakter" }
+      - { label: "Konten Artikel", name: "body", widget: "markdown", required: true }
+      - { label: "Gambar Ilustrasi (opsional)", name: "image", widget: "image", required: false }
+      - label: "Status"
+        name: "published"
+        widget: "boolean"
+        default: true
+        required: false
+
+  # ===== LAYANAN =====
+  - name: "services"
+    label: "Layanan"
+    label_singular: "Layanan"
+    folder: "content/services"
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    extension: md
+    format: frontmatter
+    summary: "{{title}}"
+    fields:
+      - { label: "Nama Layanan", name: "title", widget: "string", required: true }
+      - { label: "Deskripsi", name: "description", widget: "text", required: true }
+      - { label: "Icon (FontAwesome class)", name: "icon", widget: "string", required: true, hint: "Contoh: fas fa-file-contract, fas fa-home, fas fa-building" }
+      - label: "Urutan Tampil"
+        name: "order"
+        widget: "number"
+        value_type: "int"
+        default: 0
+        required: false
+
+  # ===== FAQ =====
+  - name: "faq"
+    label: "FAQ"
+    label_singular: "FAQ"
+    folder: "content/faq"
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    extension: md
+    format: frontmatter
+    summary: "{{question}}"
+    fields:
+      - { label: "Pertanyaan", name: "question", widget: "string", required: true }
+      - { label: "Jawaban", name: "answer", widget: "markdown", required: true }
+      - label: "Urutan Tampil"
+        name: "order"
+        widget: "number"
+        value_type: "int"
+        default: 0
+        required: false
+
+  # ===== PENGATURAN WEBSITE =====
+  - name: "settings"
+    label: "Pengaturan Website"
+    delete: false
+    editor:
+      preview: false
+    files:
+      - label: "Hero Section"
+        name: "hero"
+        file: "content/settings/hero.md"
+        fields:
+          - { label: "Judul Baris 1", name: "hero_title_1", widget: "string", default: "Kantor Notaris & PPAT" }
+          - { label: "Judul Baris 2 (Nama)", name: "hero_title_2", widget: "string", default: "Lies Setyorini, SH, M.H., M.Pd" }
+          - { label: "Tagline", name: "hero_tagline", widget: "string", default: "Berbagi Pengetahuan Hukum & Kenotarisan untuk Indonesia" }
+          - { label: "Subtitle", name: "hero_subtitle", widget: "text", default: "Temukan informasi terpercaya seputar hukum pertanahan, kenotarisan, dan legalitas perusahaan." }
+          - { label: "Tombol 1 (Teks)", name: "btn_1_text", widget: "string", default: "Jelajahi Artikel" }
+          - { label: "Tombol 1 (Link)", name: "btn_1_link", widget: "string", default: "#artikel" }
+          - { label: "Tombol 2 (Teks)", name: "btn_2_text", widget: "string", default: "Kenali Kami" }
+          - { label: "Tombol 2 (Link)", name: "btn_2_link", widget: "string", default: "#tentang" }
+
+      - label: "Tentang Kami"
+        name: "about"
+        file: "content/settings/about.md"
+        fields:
+          - { label: "Judul Section", name: "section_title", widget: "string", default: "Tentang Kami" }
+          - { label: "Deskripsi Section", name: "section_desc", widget: "text", default: "Mengedukasi sebelum bertransaksi — itulah komitmen kami." }
+          - { label: "Konten Teks", name: "body", widget: "markdown", required: true }
+          - { label: "Statistik 1 (Angka)", name: "stat_1_num", widget: "string", default: "15+" }
+          - { label: "Statistik 1 (Label)", name: "stat_1_label", widget: "string", default: "Tahun Pengalaman" }
+          - { label: "Statistik 2 (Angka)", name: "stat_2_num", widget: "string", default: "1000+" }
+          - { label: "Statistik 2 (Label)", name: "stat_2_label", widget: "string", default: "Akta Terbit" }
+          - { label: "Statistik 3 (Angka)", name: "stat_3_num", widget: "string", default: "500+" }
+          - { label: "Statistik 3 (Label)", name: "stat_3_label", widget: "string", default: "Klien Puas" }
+          - { label: "Statistik 4 (Angka)", name: "stat_4_num", widget: "string", default: "50+" }
+          - { label: "Statistik 4 (Label)", name: "stat_4_label", widget: "string", default: "Artikel Edukasi" }
+
+      - label: "Kontak"
+        name: "contact"
+        file: "content/settings/contact.md"
+        fields:
+          - { label: "Alamat", name: "address", widget: "text", required: true }
+          - { label: "Nomor WhatsApp", name: "whatsapp", widget: "string", required: true, hint: "Format: 628122709100 (tanpa + atau spasi)" }
+          - { label: "Link LinkedIn", name: "linkedin", widget: "string", required: true }
+          - { label: "Link Google Maps", name: "google_maps", widget: "string", required: true }
+          - { label: "Jam Operasional (Senin-Jumat)", name: "hours_weekday", widget: "string", default: "08.00 - 16.00 WIB" }
+          - { label: "Jam Operasional (Sabtu)", name: "hours_saturday", widget: "string", default: "08.00 - 12.00 WIB" }
+          - { label: "Catatan Jam", name: "hours_note", widget: "string", default: "*Minggu & Hari Libur Nasional Tutup" }
