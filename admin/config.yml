@@ -1,6 +1,6 @@
 backend:
   name: git-gateway
-  branch: main
+  branch: master
   commit_messages:
     create: "CMS: Buat {{collection}} - {{slug}}"
     update: "CMS: Update {{collection}} - {{slug}}"
